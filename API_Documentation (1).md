@@ -34,7 +34,7 @@ REST API for a Movie Management website, built with Express and Firebase. It man
 ```
 POST /api/auth/login
 
-{ "email": "user@example.com", "password": "your password" }
+{ "email": "elaiash@example.com", "password": "123456" }
 ```
 
 **Response `200 OK`**
