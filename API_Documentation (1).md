@@ -244,7 +244,114 @@ The database  has 6 collections:
   4. actors
   5. movieActors   (called "cast" in the API)
   6. reviews
+
+ ------------------------------------
+1. MOVIES   (API path: /api/movies)
+-------------------------------------
+ID field: movieId
  
+  Field            Type      Required   Rules
+  ---------------  --------  ---------  ---------------------------------
+  movieId          Integer   Auto       Given by the server
+  title            String    Yes        Not empty
+  releaseYear      Integer   Yes        1888 to 2100
+  genreId          Integer   Yes        The genre must exist
+  directorId       Integer   Yes        The director must exist
+  duration         Number    Yes        Minutes, more than 0
+  rating           Number    Yes        0 to 10
+  receivedOscar    Boolean   No         Default false
+  description      String    No
+  posterURL        String    No         http or https link
+  trailerUrl       String    No         http or https link
+ 
+Notes:
+  - The user who adds a movie becomes its owner. Only the owner can
+    change or delete it, or change its cast.
+  - Deleting a movie also deletes its cast entries and reviews.
+ 
+ 
+-------------------------------------
+2. GENRES   (API path: /api/genres)
+-------------------------------------
+ID field: genreId
+ 
+  Field            Type      Required   Rules
+  ---------------  --------  ---------  ---------------------------------
+  genreId          Integer   Auto       Given by the server
+  genreName        String    Yes        Must be unique
+  description      String    No
+ 
+Notes:
+  - A genre used by a movie cannot be deleted (409).
+ 
+-------------------------------------
+3. DIRECTORS   (API path: /api/directors)
+-------------------------------------
+ID field: directorId
+ 
+  Field            Type      Required   Rules
+  ---------------  --------  ---------  ---------------------------------
+  directorId       Integer   Auto       Given by the server
+  firstName        String    Yes
+  lastName         String    Yes
+  nationality      String    Yes
+  birthyear        Integer   Yes        1850 to 2100
+  photoURL         String    No         http or https link
+ 
+Notes:
+  - The same first and last name cannot be added twice (409).
+  - A director used by a movie cannot be deleted (409).
+ 
+ 
+-------------------------------------
+4. ACTORS   (API path: /api/actors)
+-------------------------------------
+ID field: actorId
+ 
+Same fields as directors (firstName, lastName, nationality, birthyear,
+photoURL), with actorId as the ID.
+ 
+Notes:
+  - The same first and last name cannot be added twice (409).
+  - An actor who is in a cast cannot be deleted (409). Remove them from
+    the cast first.
+ 
+ 
+-------------------------------------
+5. MOVIEACTORS / CAST   (API path: /api/cast)
+-------------------------------------
+ID field: movieActorId
+Links one actor to one movie.
+ 
+  Field            Type      Required   Rules
+  ---------------  --------  ---------  ---------------------------------
+  movieActorId     Integer   Auto       Given by the server
+  movieId          Integer   Yes        The movie must exist
+  actorId          Integer   Yes        The actor must exist
+  characterName    String    Yes        Only this can change later
+ 
+Notes:
+  - An actor can be in the cast of a movie only once (409).
+  - Only the movie's owner can add, change or remove its cast (403).
+ 
+ 
+-------------------------------------
+6. REVIEWS   (API path: /api/reviews)
+-------------------------------------
+ID field: reviewId
+ 
+  Field            Type      Required   Rules
+  ---------------  --------  ---------  ---------------------------------
+  reviewId         Integer   Auto       Given by the server
+  movieId          Integer   Yes        The movie must exist
+  reviewerName     String    Yes
+  rating           Integer   Yes        1 to 10
+  comment          String    No
+  reviewDate       Date      Auto       Set by the server
+ 
+Notes:
+  - A review stays with its movie. Only reviewerName, rating and comment
+    can change.
 
 ### Endpoints
 
