@@ -266,8 +266,8 @@ The request body needs to be in JSON format and include the following properties
 
  ```
  {
-    "email": "user@example.com",
-    "password": "your password"
+    "email": "elaiash@gmail.com",
+    "password": "123456"
 }
  ```
 
