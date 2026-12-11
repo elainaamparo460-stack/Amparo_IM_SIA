@@ -174,6 +174,21 @@ Every error answers with a message:
 ```
 
 ---
+## Endpoints
+
+| Resource | Routes |
+|---|---|
+| Movies | `GET /api/movies` (`?title=` `?genreId=` `?directorId=` `?search=`), `GET /api/movies/:id`, `GET /api/movies/:id/cast`, `GET /api/movies/:id/reviews`, `POST`, `PUT /:id`, `PATCH /:id`, `DELETE /:id` |
+| Genres | `GET /api/genres`, `GET /:id`, `POST`, `PUT /:id`, `PATCH /:id`, `DELETE /:id` |
+| Directors | same five routes under `/api/directors` |
+| Actors | same five routes under `/api/actors` |
+| Cast (movie ↔ actor) | `/api/cast` (`?movieId=` `?actorId=`) with the same routes. Only `characterName` can change |
+| Reviews | `/api/reviews` (`?movieId=`) with the same routes. The review date is set by the server |
+| Maintenance | `POST /api/admin/migrate-legacy`, `POST /api/admin/remove-duplicates` (login needed) |
+
+`:id` is the document ID (the same number as `movieId`, `genreId`, ...).
+`?search=` matches a movie's title, genre, director or any actor in its cast, like the website's search box.
+Deleting a movie also deletes its cast entries and reviews.
 
 ## Path and Query Parameters
 
