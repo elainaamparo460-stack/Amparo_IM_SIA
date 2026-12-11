@@ -237,6 +237,17 @@ A filter that matches nothing is not an error. The API answers `200` with an emp
 
 ## Movies
 
+The database  has 6 collections:
+  1. movies
+  2. genres
+  3. directors
+  4. actors
+  5. movieActors   (called "cast" in the API)
+  6. reviews
+ 
+Every record has a whole-number ID that the server gives it (1, 2, 3, ...).
+The ID is also the document ID, so /api/movies/30 is the movie with movieId 30.
+
 ### Endpoints
 
 | Method | Endpoint | Auth | Success | Errors | Description |
