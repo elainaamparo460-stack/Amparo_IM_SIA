@@ -116,7 +116,7 @@ Open `http://localhost:3000/api/movies` in a browser. A list of movies means the
 ```
 POST /api/auth/login
 
-{ "email": "user@example.com", "password": "your password" }
+{ "email": "elaiash@example.com", "password": "123456" }
 ```
 
 **Response `200 OK`**
